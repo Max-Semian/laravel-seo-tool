@@ -1,4 +1,4 @@
-# Docker Laravel App — SEO Tool + Bonus Parser
+# Docker Laravel App — SEO Tool + Promotion Analyzer
 
 Два AI-инструмента в одном Laravel-приложении на Docker.
 
@@ -17,20 +17,25 @@
 
 ---
 
-## 2️⃣ Smart Bonus Navigator (Bonus Parser)
+## 2️⃣ Promotion Analyzer
 
-**AI-анализ бонусов казино** — парсинг и оценка условий (вейджер, лимиты, скрытые риски).
+**AI-анализ промоакций и бонусных механик** — парсинг и оценка условий.
 
 ### Возможности
-- 🏠 **Главная** — статистика, избранные бонусы, последние добавленные
-- 📋 **Каталог бонусов** — фильтрация по типу, статусу, бренду + AJAX infinite scroll
-- 🔍 **Детальный просмотр** — параметры бонуса, вердикт AI, скрытые условия
-- 🏢 **Бренды** — список казино со сгруппированными бонусами
-- 🤖 **AI-парсинг** — анализ через Gemini (ScraperAPI как опция)
+- 🏠 **Главная** — статистика, избранные предложения, последние добавленные
+- 📋 **Каталог акций** — фильтрация по типу, статусу, бренду + AJAX infinite scroll
+- 🔍 **Детальный просмотр** — параметры предложения, вердикт AI, скрытые условия
+- 🏢 **Бренды** — список компаний со сгруппированными акциями
+- 🤖 **AI-парсинг** — анализ страниц и текстов через Gemini (ScraperAPI как опция)
 
 **URL:** `/` (главная), `/bonuses`, `/bonuses/{slug}`, `/brands`, `/brands/{slug}`
 
 ---
+
+## Админ-панель
+
+- 📊 **Дашборд** — статистика, модерация, featured-переключение
+- 🤖 **AI Парсер** — загрузка предложений по URL или из текста
 
 ## Технологический стек
 
@@ -45,19 +50,16 @@
 ## Быстрый старт
 
 ```bash
-# 1. Клонировать
 git clone git@github.com:Max-Semian/Docker_Laravel_App.git
 cd Docker_Laravel_App
 
-# 2. Указать API ключи в src/.env
-# GEMINI_API_KEY=your-gemini-key-here
+# Указать API ключи в src/.env
+# GEMINI_API_KEY=your-key-here
 # SCRAPER_API_KEY=your-scraperapi-key-here (опционально)
 
-# 3. Запустить контейнеры
 docker compose up -d --build
 
-# 4. Открыть в браузере
-# http://localhost:8000          — Smart Bonus Navigator
+# http://localhost:8000          — Promotion Analyzer
 # http://localhost:8000/seo-tool — SEO Content Tool
 # http://localhost:8080          — phpMyAdmin
 ```
@@ -72,8 +74,8 @@ Docker_Laravel_App/
 ├── Dockerfile               # PHP 8.1-fpm + Composer
 └── src/                     # Laravel приложение
     ├── app/
-    │   ├── Models/          # SeoProject, Bonus, Brand, BonusTranslation
+    │   ├── Models/          # SeoProject, Bonus, Brand, BonusTranslation, Admin, AffiliateStat
     │   ├── Services/        # GeminiAI, Scraper, SeoProjectService, BonusAnalyzerService
-    │   └── Http/Controllers/# SeoProject*, Bonus, Brand, Home
+    │   └── Http/            # Контроллеры + Admin middleware
     ├── database/migrations/ # Все таблицы
-    └── resources/views/     # Blade: seo-tool/ + bonus-parser/
+    └── resources/views/     # Blade: seo-tool/ + bonus-parser/ + admin/
