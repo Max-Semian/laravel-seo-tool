@@ -17,6 +17,7 @@ fi
 
 # Права на storage и bootstrap/cache
 chmod -R 777 storage bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache
 
 echo "— Laravel готов к работе"
 php-fpm
